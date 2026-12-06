@@ -44,7 +44,7 @@
         <span class="pct">${p.pct}%</span></li>`; }).join("")}</ul>`
       : `<div class="empty"><div class="big">⛺</div><p><b>No market days yet.</b></p><p>Start one from a template and check things off as you pack, set up and tear down.</p></div>`)
       + `<button class="btn primary block" id="newBtn">+ New market day</button>
-      <div class="card" style="margin-top:14px"><h3>How it works</h3><ul class="hint" style="margin:0;padding-left:18px">
+      <div class="card" style="margin-top:14px"><h2>How it works</h2><ul class="hint" style="margin:0;padding-left:18px">
         <li>Pick a template: outdoor market, craft fair, holiday market, food booth or pop-up.</li>
         <li>Check items off in three phases: pack, set up and teardown.</li>
         <li>Flag rain, wind, heat or cold to add the right extras.</li>
@@ -69,16 +69,16 @@
           <li class="${i.done ? "done" : ""}"><label><input type="checkbox" data-check="${i.id}" ${i.done ? "checked" : ""}><span>${esc(i.text)}${i.custom ? '<em class="tag">mine</em>' : ""}${i.wx ? `<em class="tag">${W[i.wx].icon} ${W[i.wx].label}</em>` : ""}</span></label>
           <button class="rm" data-rm="${i.id}" aria-label="Remove ${esc(i.text)}">×</button></li>`).join("")}</ul></div>`; }).join("")
         || `<div class="empty">Nothing in this phase yet. Add an item below.</div>`}
-      <div class="card"><h3>Add your own item</h3>
+      <div class="card"><h2>Add your own item</h2>
         <form class="add-row" id="addForm"><input id="addText" placeholder="e.g. Extra price stickers" autocomplete="off" aria-label="New item">
         <select id="addCat" aria-label="Category">${allCats.map(c => `<option${c === (cats[0] || "Product") ? " selected" : ""}>${esc(c)}</option>`).join("")}</select>
         <button class="btn primary" type="submit">Add</button></form>
         <p class="hint">Adds to the ${PHASES.find(p => p[0] === phase)[1]} list.</p></div>
-      <div class="card"><h3>Weather</h3>
+      <div class="card"><h2>Weather</h2>
         <div class="wx">${Object.entries(W).map(([k, w]) => `<button data-wx="${k}" class="${l.weather[k] ? "on" : ""}" aria-pressed="${!!l.weather[k]}"><span>${w.icon}</span>${w.label}</button>`).join("")}</div>
         <label class="f">Forecast notes<textarea id="notes" placeholder="High 54°F, wind 15 mph after noon. Bring the side walls.">${esc(l.notes)}</textarea></label>
         <p class="hint">Tap a forecast to add matching items. Tap again to remove them.</p></div>
-      <div class="card"><h3>This market day</h3>
+      <div class="card"><h2>This market day</h2>
         <div class="row2"><label class="f">Date<input type="date" id="eDate" value="${esc(l.date || "")}"></label><label class="f">Setup time<input type="time" id="eTime" value="${esc(l.time || "")}"></label></div>
         <label class="f">Name<input id="eName" value="${esc(l.name)}"></label>
         <label class="f">Where<input id="ePlace" value="${esc(l.place || "")}"></label>

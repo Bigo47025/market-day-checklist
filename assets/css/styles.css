@@ -1,5 +1,5 @@
 :root { --green: #24452f; --green2: #2f5b3e; --cream: #f8f3e8; --card: #fffdf7; --line: #e7dfcc; --ink: #1e2a22;
-  --muted: #6b7268; --orange: #e8742c; --gold: #f2c14e; --done: #8a9488; }
+  --muted: #5f665c; --orange: #e8742c; --gold: #f2c14e; --done: #8a9488; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
 [hidden] { display: none !important; }
@@ -13,9 +13,9 @@ button { cursor: pointer; }
 .icon-btn { background: rgba(255,255,255,.12); border: 0; color: #fff; width: 40px; height: 40px; border-radius: 12px; font-size: 22px; line-height: 1; }
 main { max-width: 720px; margin: 0 auto; padding: 14px 12px calc(env(safe-area-inset-bottom) + 40px); }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
-.card h3 { margin: 2px 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--green); }
+.card h2, .card h3 { margin: 2px 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--green); }
 .btn { border: 0; border-radius: 12px; padding: 12px 16px; font-weight: 700; }
-.btn.primary { background: var(--orange); color: #fff; }
+.btn.primary { background: #b9581c; color: #fff; }
 .btn.ghost { background: #ece4d2; color: var(--green); }
 .btn.danger { background: #f6e0d6; color: #a83c1a; }
 .btn.block { display: block; width: 100%; }
@@ -96,3 +96,12 @@ dialog h2 { margin: 0 0 12px; font-size: 20px; color: var(--green); }
   .print-area .notes { border: 1px solid #999; padding: 6px 8px; margin-top: 10px; white-space: pre-wrap; }
 }
 .items .tag { font-style: normal; white-space: nowrap; }
+
+/* Visual polish: line the header up with the content column on wide screens, and frame the empty state */
+@media (min-width: 760px) {
+  .top { padding-left: calc((100% - 720px) / 2 + 12px); padding-right: calc((100% - 720px) / 2 + 12px); }
+  .top h1 { font-size: 21px; }
+  main { padding-top: 24px; }
+}
+main > .empty { background: var(--card); border: 1px dashed var(--line); border-radius: 18px; margin: 10px 0 18px; padding: 32px 20px 28px; }
+main > .empty b, main > .empty strong { color: var(--ink); }
