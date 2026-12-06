@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Market Day Checklist</title>
+  <meta name="description" content="A packing, setup and teardown checklist for vendor booths at farmers markets, craft fairs and pop-ups. Templates, custom items, weather add-ons and a printable list.">
+  <meta name="theme-color" content="#24452f">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <button id="homeBtn" class="icon-btn" aria-label="All markets" hidden>‹</button>
+    <div class="ttl"><h1 id="title">Market Day Checklist</h1><p id="subtitle">Pack it, set it up, sell, pack it back.</p></div>
+    <button id="printBtn" class="icon-btn" aria-label="Print checklist" hidden>🖨️</button>
+  </header>
+
+  <main id="view"></main>
+
+  <dialog id="newDlg">
+    <form method="dialog" id="newForm">
+      <h2>New market day</h2>
+      <label class="f">Event name<input id="nName" required placeholder="Saturday farmers market"></label>
+      <div class="row2">
+        <label class="f">Date<input id="nDate" type="date"></label>
+        <label class="f">Setup time<input id="nTime" type="time"></label>
+      </div>
+      <label class="f">Where (optional)<input id="nPlace" placeholder="Town square, booth 12"></label>
+      <p class="f">Start from a template</p>
+      <div id="tplPick" class="tpl-pick"></div>
+      <div class="dlg-actions"><button value="cancel" formnovalidate class="btn ghost">Cancel</button><button value="ok" class="btn primary" id="createBtn">Create checklist</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="printArea" class="print-area"></div>
+  <script src="templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
